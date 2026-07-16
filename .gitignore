@@ -1,0 +1,17 @@
+# Local CPTAC matrices and generated summaries are created at runtime.
+data/
+
+# Generated runtime artifacts. Small verified snapshots live in examples/.
+out/
+case/
+
+# Python / environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+*.swp

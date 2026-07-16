@@ -1,0 +1,62 @@
+{
+  "case_status": "execution_verified",
+  "checks": [
+    {
+      "check": "data_fetch",
+      "blocking": true,
+      "passed": true,
+      "detail": "layers present={'cnv': True, 'transcriptomics': True, 'proteomics': True, 'phosphoproteomics': True}, common_samples=110",
+      "log": ""
+    },
+    {
+      "check": "gold_syntax",
+      "blocking": true,
+      "passed": true,
+      "detail": "gold multi-hop R script parses under stock R (no Bioconductor needed)",
+      "log": "parse OK"
+    },
+    {
+      "check": "analysis_runs",
+      "blocking": true,
+      "passed": true,
+      "detail": "gold script executed, produced ['hop_correlations.csv', 'decoupling_summary.csv', 'cis_protein_candidates.csv']",
+      "log": "[gold] DONE"
+    },
+    {
+      "check": "incomplete_rna_protein_coupling",
+      "blocking": false,
+      "passed": true,
+      "detail": {
+        "median_rna_pro_r": 0.4462,
+        "squared_median_rna_pro_r": 0.1991,
+        "one_minus_squared_median_r": 0.8009,
+        "frac_genes_not_significantly_coupled": 0.2502,
+        "n_genes": 9718
+      },
+      "interpretation": "On real CPTAC ccRCC: median RNA~protein r=0.4462; squaring that median gives 0.1991 (this is not the median per-gene r-squared). Also, 25% of genes are not significantly coupled after BH correction. An RNA-level hit therefore needs protein-level confirmation."
+    },
+    {
+      "check": "cis_attenuation",
+      "blocking": false,
+      "passed": true,
+      "detail": {
+        "median_cnv_rna_r": 0.3033,
+        "median_cnv_pro_r": 0.1615,
+        "attenuation_drop": 0.1418
+      },
+      "interpretation": "Copy-number dosage attenuates along CNV -> protein: median CNV~RNA r=0.3033 but median CNV~protein r=0.1615 (drop=0.1418). Dosage shows up in mRNA yet is buffered before protein. This is a cohort-level association pattern, not evidence that an individual gene is amplified or causal."
+    },
+    {
+      "check": "ms_missingness_burden",
+      "blocking": false,
+      "passed": true,
+      "detail": {
+        "rna_missing": 0,
+        "protein_missing": 0.2117,
+        "phospho_missing": 0.6799
+      },
+      "interpretation": "Missingness RNA=0 < protein=0.2117 < phospho=0.6799. The high MS-layer burden requires an explicit missingness analysis before complete-case estimates are trusted. These rates alone do not prove an MNAR mechanism or justify a particular imputation method."
+    }
+  ],
+  "gate_note": "case is admitted only if status == execution_verified; this certifies execution, not biological truth"
+}

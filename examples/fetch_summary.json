@@ -1,0 +1,58 @@
+{
+  "cancer": "Ccrcc",
+  "sources_used": {
+    "cnv": "washu",
+    "transcriptomics": "bcm",
+    "proteomics": "umich",
+    "phosphoproteomics": "umich"
+  },
+  "layers": {
+    "cnv": {
+      "n_samples": 110,
+      "n_features": 18919,
+      "tumor_normal": {
+        "tumor": 110,
+        "normal": 0
+      },
+      "missing_fraction": 0.0007
+    },
+    "transcriptomics": {
+      "n_samples": 185,
+      "n_features": 59286,
+      "tumor_normal": {
+        "tumor": 110,
+        "normal": 75
+      },
+      "missing_fraction": 0.0
+    },
+    "proteomics": {
+      "n_samples": 194,
+      "n_features": 11889,
+      "tumor_normal": {
+        "tumor": 110,
+        "normal": 84
+      },
+      "missing_fraction": 0.2117
+    },
+    "phosphoproteomics": {
+      "n_samples": 194,
+      "n_features": 65078,
+      "tumor_normal": {
+        "tumor": 110,
+        "normal": 84
+      },
+      "missing_fraction": 0.6799
+    }
+  },
+  "sample_overlap": {
+    "n_common_all_four_layers": 110,
+    "per_layer_samples": {
+      "cnv": 110,
+      "transcriptomics": 185,
+      "proteomics": 194,
+      "phosphoproteomics": 194
+    }
+  },
+  "note": "matrices in data/*.tsv are NOT loaded into agent context; only shapes/missingness summarized here",
+  "cptac_package_version": "1.5.14"
+}
